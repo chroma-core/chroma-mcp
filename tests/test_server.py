@@ -546,6 +546,16 @@ async def test_list_collections_success():
         limited_result = await mcp.call_tool("chroma_list_collections", {"limit": 1, "offset": 0})
         assert isinstance(limited_result, list)
         assert len(limited_result) <= 1
+
+        # Test with limit=0 on non-empty db (should return empty list, not sentinel)
+        zero_limit_result = await mcp.call_tool("chroma_list_collections", {"limit": 0, "offset": 0})
+        assert isinstance(zero_limit_result, list)
+        assert len(zero_limit_result) == 0
+
+        # Test with offset past the end on non-empty db (should return empty list, not sentinel)
+        offset_result = await mcp.call_tool("chroma_list_collections", {"limit": 10, "offset": 100})
+        assert isinstance(offset_result, list)
+        assert len(offset_result) == 0
         
     finally:
         # Clean up
