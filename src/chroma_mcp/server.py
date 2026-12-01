@@ -159,9 +159,11 @@ async def chroma_list_collections(
     client = get_chroma_client()
     try:
         colls = client.list_collections(limit=limit, offset=offset)
-        # Safe handling: If colls is None or empty, return a special marker
+        # Safe handling: If colls is None or empty, check whether the DB is truly empty
         if not colls:
-            return ["__NO_COLLECTIONS_FOUND__"]
+            if client.count_collections() == 0:
+                return ["__NO_COLLECTIONS_FOUND__"]
+            return []
         # Otherwise iterate to get collection names
         return [coll.name for coll in colls]
 
