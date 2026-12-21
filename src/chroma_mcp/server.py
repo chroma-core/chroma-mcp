@@ -299,12 +299,13 @@ async def chroma_fork_collection(
     collection_name: str,
     new_collection_name: str,
 ) -> str:
-    """Fork a Chroma collection.
-    
+    """Fork a Chroma collection on a server that supports collection forking.
+
+    Local ephemeral and persistent clients do not support this operation.
+
     Args:
         collection_name: Name of the collection to fork
         new_collection_name: Name of the new collection to create
-        metadata: Optional metadata dict to add to the new collection
     """
     client = get_chroma_client()
     try:
